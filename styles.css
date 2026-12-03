@@ -214,3 +214,53 @@ body {
     display: none;
   }
 }
+
+/* ================= POLICY PAGES ================= */
+.header-inner .logo-link {
+  display: flex;
+  align-items: center;
+}
+
+.policy {
+  max-width: 820px;
+}
+
+.policy h1 {
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+}
+
+.policy h2 {
+  font-size: 1.35rem;
+  margin: 36px 0 12px;
+}
+
+.policy p,
+.policy li {
+  color: var(--text-muted);
+}
+
+.policy p {
+  margin-bottom: 12px;
+}
+
+.policy ul {
+  margin: 0 0 12px 22px;
+}
+
+.policy li {
+  margin-bottom: 6px;
+}
+
+.policy strong {
+  color: var(--text-main);
+}
+
+.policy a {
+  color: var(--accent);
+  word-break: break-word;
+}
+
+.policy .effective {
+  margin-bottom: 28px;
+}
