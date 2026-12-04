@@ -1,0 +1,13 @@
+{
+  "siteUrl": "https://pahutyakv.github.io",
+  "hubDescription": "Documentation for PahutyakV Unity assets: setup, features, API reference and changelogs.",
+  "packages": [
+    { "name": "Evently", "tagline": "Lightweight Event Bus", "description": "A modern event bus with clean API, auto-dispose support, and built-in debugging tools", "image": "evently.webp", "docs": "https://pahutyakv.gitbook.io/docs/evently" },
+    { "name": "Delayed", "tagline": "Modern Action Scheduler", "description": "Replace Coroutines, Invoke and messy async logic with a structured execution system", "image": "delayed.webp", "docs": "https://pahutyakv.gitbook.io/docs/delayed" },
+    { "name": "Randomly", "tagline": "Advanced Randomization & Generation Toolkit", "description": "Random values, seeds, weighted loot tables, natural object placement, noise and no-code editor tools", "image": "randomly.webp", "docs": "randomly" },
+    { "name": "Mega Extension Pack", "tagline": "370+ Methods for Clean & Productive Code", "description": "The missing standard library for Unity developers who care about clean, scalable code", "image": "megaextensionpack.webp", "docs": "https://pahutyakv.gitbook.io/docs/mega-extension-pack" },
+    { "name": "Savely", "tagline": "Flexible JSON, Binary & Encrypted Save System", "description": "A modular Unity save system with JSON, Binary, encrypted storage and advanced PlayerPrefs replacement", "image": "savely.webp", "docs": "https://pahutyakv.gitbook.io/docs/savely" },
+    { "name": "Quick Project Setup", "tagline": "Fast & Clean Project Initialization Tool", "description": "Create a clean Unity project structure, configure settings, and import essential packages in minutes", "image": "quickprojectsetup.webp", "docs": "https://pahutyakv.gitbook.io/docs/quick-project-setup" },
+    { "name": "Pomodoro Timer", "tagline": "Focus, Sessions & Analytics", "description": "Stay focused. Work smarter. Directly inside the Unity Editor", "image": "pomodorotimer.webp", "docs": "https://pahutyakv.gitbook.io/docs/pomodoro-timer" }
+  ]
+}
