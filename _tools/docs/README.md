@@ -5,7 +5,10 @@
 ```
 node _tools/docs/build.mjs          # зібрати все
 node _tools/docs/serve.mjs          # переглянути: http://localhost:8080/assets/
+node _tools/docs/card.mjs <cover.png> <slug>   # прев'ю картки assets/<slug>.webp (900×600)
 ```
+
+Прев'ю картки (головна сторінка й хаб) робиться з обкладинки для Asset Store (1950×1300, `Marketing/Final/00_cover.png` у проєкті ассета). Скрипт масштабує її через headless Chrome і зберігає WebP, бібліотеки для зображень не потрібні. Зображення з іншим співвідношенням сторін обрізаються по центру. Якщо Chrome встановлено не в стандартну папку, вкажіть шлях у змінній `CHROME`.
 
 Згенерований HTML комітиться в репозиторій: GitHub Pages просто роздає файли. Папки `_docs/` і `_tools/` не публікуються: GitHub Pages (Jekyll) пропускає папки, що починаються з `_`.
 
@@ -37,7 +40,8 @@ assets/<slug>/…               сторінки ассета (генеруют�
 2. Додати `index.md` і решту сторінок. Кожна сторінка — у `groups`, інакше збірка зупиниться з помилкою.
 3. У `_docs/site.json` у записі пакета поставити `"docs": "<slug>"` замість посилання на GitBook.
 4. На головній (`index.html`) у картці ассета посилання Docs → `assets/<slug>/`.
-5. `node _tools/docs/build.mjs`, переглянути через `serve.mjs`.
+5. Оновити прев'ю картки: `node _tools/docs/card.mjs <cover.png> <slug>`.
+6. `node _tools/docs/build.mjs`, переглянути через `serve.mjs`.
 
 ## Формат сторінки
 
