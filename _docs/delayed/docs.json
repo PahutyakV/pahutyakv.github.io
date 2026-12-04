@@ -1,0 +1,13 @@
+{
+  "name": "Delayed",
+  "tagline": "Modern Action Scheduler",
+  "version": "1.2.0",
+  "accent": "#ffc400",
+  "assetStore": "https://assetstore.unity.com/packages/slug/335940",
+  "groups": [
+    { "title": "Getting Started", "pages": ["index", "getting-started", "extensions"] },
+    { "title": "Core", "pages": ["actions", "chains", "scopes", "async"] },
+    { "title": "No-Code & Editor", "pages": ["delayed-event", "monitor"] },
+    { "title": "Reference", "pages": ["samples", "troubleshooting", "changelog"] }
+  ]
+}
