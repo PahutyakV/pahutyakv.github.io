@@ -1,0 +1,14 @@
+{
+  "name": "Storied",
+  "tagline": "Interactive Book & Gamebook Builder",
+  "version": "1.0.0",
+  "accent": "#8C2F39",
+  "assetStore": "https://assetstore.unity.com/packages/slug/443064",
+  "groups": [
+    { "title": "Getting Started", "pages": ["index", "samples"] },
+    { "title": "Writing", "pages": ["editor", "preview", "tools", "text", "story", "nodes", "markup"] },
+    { "title": "Reader", "pages": ["book-view", "saves", "localization"] },
+    { "title": "Code", "pages": ["player"] },
+    { "title": "Reference", "pages": ["changelog"] }
+  ]
+}
