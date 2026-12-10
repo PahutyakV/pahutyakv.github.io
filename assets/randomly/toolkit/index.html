@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Randomly Toolkit - Randomly Docs | PahutyakV</title>
-  <meta name="description" content="The Randomly Toolkit Editor window - randomize transforms, scatter prefabs over an area, edit the selection, generate color palettes and name lists without code.">
+  <meta name="description" content="The Randomly Toolkit Editor window - randomize transforms, scatter prefabs over an area or paint them with a brush, edit the selection, generate color palettes and name lists without code.">
   <link rel="canonical" href="https://pahutyakv.github.io/assets/randomly/toolkit/">
 
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
@@ -20,7 +20,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PahutyakV">
   <meta property="og:title" content="Randomly Toolkit - Randomly Docs | PahutyakV">
-  <meta property="og:description" content="The Randomly Toolkit Editor window - randomize transforms, scatter prefabs over an area, edit the selection, generate color palettes and name lists without code.">
+  <meta property="og:description" content="The Randomly Toolkit Editor window - randomize transforms, scatter prefabs over an area or paint them with a brush, edit the selection, generate color palettes and name lists without code.">
   <meta property="og:url" content="https://pahutyakv.github.io/assets/randomly/toolkit/">
   <meta property="og:image" content="https://pahutyakv.github.io/images/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -56,7 +56,7 @@
   <aside class="docs-sidebar" id="docs-sidebar">
     <div class="docs-package">
       <a href="/assets/randomly/" class="docs-package-name">Randomly</a>
-      <span class="docs-version">v1.1.0</span>
+      <span class="docs-version">v1.2.0</span>
     </div>
     <a href="https://assetstore.unity.com/packages/slug/344432" target="_blank" rel="noopener" class="docs-store">Get it on the Asset Store <span class="arrow" aria-hidden="true">↗</span></a>
     <nav class="docs-nav" aria-label="Randomly documentation">
@@ -105,15 +105,16 @@
 
     <article class="docs-article">
       <h1>Randomly Toolkit</h1>
-<p>An Editor window with tools that work without code: random transforms, scattering prefabs over an area, operations on the selection, color palettes and name lists.</p>
+<p>An Editor window with tools that work without code: random transforms, scattering prefabs over an area or with a brush, operations on the selection, color palettes and name lists.</p>
 <p>Open it via <strong>Tools → PahutyakV → Randomly → Toolkit</strong>.</p>
 <h2 id="general"><a class="anchor" href="#general" aria-hidden="true">#</a>General</h2>
 <h3 id="tabs"><a class="anchor" href="#tabs" aria-hidden="true">#</a>Tabs</h3>
-<div class="table-wrap"><table><thead><tr><th>Tab</th><th>What it does</th></tr></thead><tbody><tr><td>Transform</td><td>Random position, rotation and scale for the selected objects</td></tr><tr><td>Scatter</td><td>Scatters prefabs over an area with a minimum distance between them</td></tr><tr><td>Selection</td><td>Shuffles, thins out, enables/disables or replaces the selected objects</td></tr><tr><td>Color</td><td>Random colors and palettes</td></tr><tr><td>Names</td><td>Lists of random names and nicknames</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Tab</th><th>What it does</th></tr></thead><tbody><tr><td>Transform</td><td>Random position, rotation and scale for the selected objects</td></tr><tr><td>Scatter</td><td>Scatters prefabs over an area or paints them with a brush in the Scene view, with a minimum distance between them</td></tr><tr><td>Selection</td><td>Shuffles, thins out, enables/disables or replaces the selected objects</td></tr><tr><td>Color</td><td>Random colors and palettes</td></tr><tr><td>Names</td><td>Lists of random names and nicknames</td></tr></tbody></table></div>
 <h3 id="seed"><a class="anchor" href="#seed" aria-hidden="true">#</a>Seed</h3>
 <p>The bar at the top of the window controls repeatability.</p>
 <div class="table-wrap"><table><thead><tr><th>Field</th><th>Description</th></tr></thead><tbody><tr><td>Use Seed</td><td>Off: every click gives a new result. On: the same settings and the same selection always give the same result</td></tr><tr><td>Seed</td><td>The number the results depend on</td></tr><tr><td>New</td><td>Pick a new random seed</td></tr></tbody></table></div>
 <p>Each tool has its own stream derived from the seed, so actions in one tab do not change the results of another. Without Use Seed the tools use the global <code>Randomly</code> stream.</p>
+<p>The Scatter brush (Brush mode) does not use the seed: every stroke should differ from the previous one.</p>
 <h3 id="saved-settings"><a class="anchor" href="#saved-settings" aria-hidden="true">#</a>Saved settings</h3>
 <p>The settings of all tabs, the selected tab and the seed are saved automatically in your project's <code>UserSettings/PahutyakV.Randomly.Toolkit.asset</code> file. They survive recompilation and Editor restarts. The <code>UserSettings</code> folder is usually not committed to version control, so each team member has their own settings.</p>
 <h3 id="undo"><a class="anchor" href="#undo" aria-hidden="true">#</a>Undo</h3>
@@ -125,17 +126,27 @@
 <ul><li>Rotation is set with Euler angles in degrees. In <code>Offset</code> mode the rotation is added around the object's own axes.</li><li>If Min is greater than Max on any axis, the button is disabled and a warning appears.</li><li>The button is inactive if nothing is selected or no property is enabled.</li></ul>
 <p>The defaults suit placing decoration: Position - Offset on XZ from −1 to 1, Rotation - Set on Y from 0 to 360, Scale - Multiply (Uniform) from 0.8 to 1.2 (disabled).</p>
 <h2 id="scatter"><a class="anchor" href="#scatter" aria-hidden="true">#</a>Scatter</h2>
-<p>Scatters prefabs over a rectangular or circular area with a minimum distance between them: evenly and without clumps. Use it for trees, rocks, grass, enemies and pickups.</p>
+<p>Places prefabs with a minimum distance between them: evenly and without clumps. Use it for trees, rocks, grass, enemies and pickups.</p>
+<p>The switch at the top of the tab selects the mode:</p>
+<div class="table-wrap"><table><thead><tr><th>Mode</th><th>What it does</th></tr></thead><tbody><tr><td>Area</td><td>Fills a rectangular or circular area with one click of the <strong>Scatter</strong> button</td></tr><tr><td>Brush</td><td>Paints and erases prefabs with a brush right in the Scene view (see <a href="#brush">Brush</a>)</td></tr></tbody></table></div>
+<p>The prefab list and the Placement section are shared by both modes.</p>
+<h3 id="area"><a class="anchor" href="#area" aria-hidden="true">#</a>Area</h3>
 <ol><li>Add prefabs: the <strong>+ Add</strong> button, or drag them from the Project window onto the <strong>Drop prefabs here</strong> field.</li><li>Set the area: center and size or radius. The area is shown in the Scene view, and you can drag it with a handle.</li><li>Configure placement and click <strong>Scatter</strong>.</li></ol>
 <p>Objects are created as prefab instances inside a new <code>Scatter (N)</code> object, which becomes selected. You can delete or move the whole result through this object.</p>
-<h3 id="prefabs"><a class="anchor" href="#prefabs" aria-hidden="true">#</a>Prefabs</h3>
+<h4 id="prefabs"><a class="anchor" href="#prefabs" aria-hidden="true">#</a>Prefabs</h4>
 <p>Each row is a prefab and its weight. Its chance in percent is shown on the right. Rows without a prefab or with weight 0 are skipped. The <strong>✕</strong> button removes a row.</p>
-<h3 id="area"><a class="anchor" href="#area" aria-hidden="true">#</a>Area</h3>
+<h4 id="area-settings"><a class="anchor" href="#area-settings" aria-hidden="true">#</a>Area settings</h4>
 <div class="table-wrap"><table><thead><tr><th>Field</th><th>Description</th></tr></thead><tbody><tr><td>Plane</td><td><code>Ground</code> - the horizontal XZ plane (3D scenes). <code>Plane2D</code> - the XY plane (2D scenes)</td></tr><tr><td>Shape</td><td><code>Rectangle</code> or <code>Circle</code></td></tr><tr><td>Center</td><td>The center of the area in world coordinates</td></tr><tr><td>Size / Radius</td><td>The size of the rectangle or the radius of the circle</td></tr><tr><td>Center on Selection</td><td>Move the center to the midpoint of the selected objects</td></tr><tr><td>Center on Scene View</td><td>Move the center to the point the Scene view is looking at</td></tr><tr><td>Show in Scene</td><td>Show the area and its handle in the Scene view while the Scatter tab is open</td></tr></tbody></table></div>
-<h3 id="placement"><a class="anchor" href="#placement" aria-hidden="true">#</a>Placement</h3>
-<div class="table-wrap"><table><thead><tr><th>Field</th><th>Description</th></tr></thead><tbody><tr><td>Min Distance</td><td>The minimum distance between objects (on the plane)</td></tr><tr><td>Max Count</td><td>The maximum number of objects. <code>0</code> fills the whole area</td></tr><tr><td>Snap to Ground</td><td><code>Ground</code> only: drop each object onto the first collider below it</td></tr><tr><td>Ground Layers</td><td>The layers that count as ground</td></tr><tr><td>Ray Height</td><td>How far above and below the area's center to look for ground</td></tr><tr><td>Align to Surface</td><td>Tilt objects to follow the slope of the surface</td></tr><tr><td>Skip Without Ground</td><td>On: points with no ground below are skipped. Off: the object stays at the height of the area's center</td></tr><tr><td>Random Rotation</td><td>A random rotation around the vertical axis (around Z for <code>Plane2D</code>)</td></tr><tr><td>Random Scale</td><td>A random multiplier of the prefab's scale in the Min…Max range</td></tr></tbody></table></div>
+<h4 id="placement"><a class="anchor" href="#placement" aria-hidden="true">#</a>Placement</h4>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Description</th></tr></thead><tbody><tr><td>Min Distance</td><td>The minimum distance between objects (on the plane)</td></tr><tr><td>Max Count</td><td>Area only: the maximum number of objects. <code>0</code> fills the whole area</td></tr><tr><td>Snap to Ground</td><td><code>Ground</code> only: drop each object onto the first collider below it</td></tr><tr><td>Ground Layers</td><td>The layers that count as ground</td></tr><tr><td>Ray Height</td><td>How far above and below the area's center (in Brush, the brush center) to look for ground</td></tr><tr><td>Align to Surface</td><td>Tilt objects to follow the slope of the surface</td></tr><tr><td>Skip Without Ground</td><td>On: points with no ground below are skipped. Off: the object stays at the height of the area's center (in Brush, the brush center)</td></tr><tr><td>Random Rotation</td><td>A random rotation around the vertical axis (around Z for <code>Plane2D</code>)</td></tr><tr><td>Random Scale</td><td>A random multiplier of the prefab's scale in the Min…Max range</td></tr></tbody></table></div>
 <p>Tips:</p>
 <ul><li>The number of objects depends on the area and Min Distance. For sparser placement, increase Min Distance or set Max Count.</li><li>Min Distance is measured between object positions. If your prefabs are wider than Min Distance, they can touch or overlap, so set the distance by object size.</li><li>Previously scattered objects also have colliders and become &quot;ground&quot; for the next Scatter. To avoid that, limit Ground Layers to the layer of your terrain or ground.</li><li>The prefab's own rotation and scale are kept: the random values are added to them.</li><li>If no ground is found under any point, nothing is created and a message appears.</li></ul>
+<h3 id="brush"><a class="anchor" href="#brush" aria-hidden="true">#</a>Brush</h3>
+<p>Paints prefabs with a brush in the Scene view: a forest along a road, grass on a slope, rocks near cliffs. The same brush erases what you don't need.</p>
+<ol><li>Switch the Scatter tab to <strong>Brush</strong> mode and add prefabs.</li><li>Move the cursor over the Scene view: a circle shows the brush (green for painting, red for erasing).</li><li>Hold the left mouse button and drag to paint. <strong>Shift</strong> + left button erases.</li></ol>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Description</th></tr></thead><tbody><tr><td>Plane</td><td><code>Ground</code> - paint on the ground (3D). <code>Plane2D</code> - on the XY plane</td></tr><tr><td>Radius</td><td>The brush radius. The <code>[</code> and <code>]</code> keys in the Scene view decrease and increase it</td></tr><tr><td>Strength</td><td>The share of free spots one stroke fills (0.01–1). A lower value places objects more sparsely; repeated passes over the same place gradually fill it up to the Min Distance density</td></tr><tr><td>Parent</td><td>The object the brush puts painted objects into. Empty: a new <code>Scatter Brush</code> object is created on the first stroke</td></tr><tr><td>New</td><td>Start a new container: the next stroke creates a new <code>Scatter Brush</code></td></tr></tbody></table></div>
+<p>How the brush works:</p>
+<ul><li>Objects keep Min Distance not only from each other but also from objects painted earlier into the same Parent. So you can go over the same place several times without clumps.</li><li><strong>Shift</strong> erases only direct children of Parent inside the circle. The brush never deletes other scene objects.</li><li>Objects inside Parent don't count as ground: new objects are not placed on trees or rocks painted earlier.</li><li>One stroke (from pressing to releasing the button) is undone with <strong>Undo</strong> in one step, and so is erasing.</li><li>While Brush mode is active, clicking in the Scene view paints instead of selecting objects. The camera works as usual: Alt + left button, the right and middle buttons, the View tool (Q).</li><li><strong>Esc</strong> in the Scene view switches back to Area mode. The brush also turns off when you switch to another tab or close the Toolkit window.</li><li>Without Snap to Ground (and for <code>Plane2D</code>) the brush paints on a plane that passes through Parent, or through the world origin if Parent is not set.</li><li>Parent is remembered until the Editor is closed. To keep painting into an old container after a restart, drag it into the Parent field.</li><li>Use Seed does not affect the brush.</li></ul>
 <h2 id="selection"><a class="anchor" href="#selection" aria-hidden="true">#</a>Selection</h2>
 <p>Random operations on the current selection.</p>
 <div class="table-wrap"><table><thead><tr><th>Tool</th><th>What it does</th></tr></thead><tbody><tr><td>Shuffle Positions</td><td>The selected objects swap places. <strong>Include Rotation</strong> - swap rotations too</td></tr><tr><td>Select Random</td><td>Keeps a random part of the objects in the selection (<strong>Keep %</strong>). Handy for thinning out or editing some of the objects</td></tr><tr><td>Randomize Active State</td><td>Each object stays enabled with the <strong>Active Chance</strong>, otherwise it is disabled</td></tr><tr><td>Replace With Random Prefab</td><td>Replaces each selected object with a prefab from the list (picked by weight) at the same place in the hierarchy</td></tr></tbody></table></div>
@@ -168,9 +179,8 @@
       <li class="lvl-3"><a href="#undo">Undo</a></li>
       <li class="lvl-2"><a href="#transform">Transform</a></li>
       <li class="lvl-2"><a href="#scatter">Scatter</a></li>
-      <li class="lvl-3"><a href="#prefabs">Prefabs</a></li>
       <li class="lvl-3"><a href="#area">Area</a></li>
-      <li class="lvl-3"><a href="#placement">Placement</a></li>
+      <li class="lvl-3"><a href="#brush">Brush</a></li>
       <li class="lvl-2"><a href="#selection">Selection</a></li>
       <li class="lvl-2"><a href="#color">Color</a></li>
       <li class="lvl-2"><a href="#names">Names</a></li>

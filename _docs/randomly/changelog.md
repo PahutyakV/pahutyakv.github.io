@@ -5,6 +5,13 @@ description: What changed in each Randomly version - new features, breaking chan
 
 # Changelog
 
+## 1.2.0
+
+### Toolkit
+
+- **Scatter Brush** (new): the Scatter tab has a new **Brush** mode - paint prefabs with a brush in the Scene view, keeping a minimum distance between them, including from objects painted earlier. Shift erases, `[` / `]` change the radius, Strength sets the density of a stroke, and one stroke is one Undo step. See [Brush](toolkit.md#brush).
+- An **Area | Brush** switch at the top of the Scatter tab. Area mode works as before.
+
 ## 1.1.0
 
 ### New

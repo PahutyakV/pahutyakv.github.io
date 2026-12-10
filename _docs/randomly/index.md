@@ -16,7 +16,7 @@ Randomly is a tool for generating random values in Unity. Use it for procedural 
 - Weighted random selection through weight arrays, `WeightedList<T>` or an `AnimationCurve`.
 - Poisson disk sampling for even object placement without clumps.
 - Inspector types: `MinMaxFloat`, `MinMaxInt` (with the `[MinMaxRange]` slider), `WeightedList<T>` and `CurveWeightedList<T>`, with convenient editors.
-- The **Randomly Toolkit** Editor window: random position, rotation and scale for selected objects, scattering prefabs over an area with a minimum distance between them, random operations on the selection, color palettes, and lists of names and nicknames.
+- The **Randomly Toolkit** Editor window: random position, rotation and scale for selected objects, scattering prefabs over an area or painting them with a brush in the Scene view with a minimum distance between them, random operations on the selection, color palettes, and lists of names and nicknames.
 
 ## Requirements
 
@@ -41,7 +41,7 @@ Randomly is a tool for generating random values in Unity. Use it for procedural 
 8. [Utility Modules](utilities.md) - Math, Enum, DateTime, Color, String, Name.
 
 ### Editor
-9. [Randomly Toolkit](toolkit.md) - Transform, Scatter, Selection, Color and Names tabs; seed and saved settings.
+9. [Randomly Toolkit](toolkit.md) - Transform, Scatter (area and brush), Selection, Color and Names tabs; seed and saved settings.
 
 ### Reference
 10. [Changelog](changelog.md)

@@ -56,7 +56,7 @@
   <aside class="docs-sidebar" id="docs-sidebar">
     <div class="docs-package">
       <a href="/assets/randomly/" class="docs-package-name">Randomly</a>
-      <span class="docs-version">v1.1.0</span>
+      <span class="docs-version">v1.2.0</span>
     </div>
     <a href="https://assetstore.unity.com/packages/slug/344432" target="_blank" rel="noopener" class="docs-store">Get it on the Asset Store <span class="arrow" aria-hidden="true">↗</span></a>
     <nav class="docs-nav" aria-label="Randomly documentation">
@@ -105,10 +105,13 @@
 
     <article class="docs-article">
       <h1>Changelog</h1>
+<h2 id="120"><a class="anchor" href="#120" aria-hidden="true">#</a>1.2.0</h2>
+<h3 id="toolkit"><a class="anchor" href="#toolkit" aria-hidden="true">#</a>Toolkit</h3>
+<ul><li><strong>Scatter Brush</strong> (new): the Scatter tab has a new <strong>Brush</strong> mode - paint prefabs with a brush in the Scene view, keeping a minimum distance between them, including from objects painted earlier. Shift erases, <code>[</code> / <code>]</code> change the radius, Strength sets the density of a stroke, and one stroke is one Undo step. See <a href="/assets/randomly/toolkit/#brush">Brush</a>.</li><li>An <strong>Area | Brush</strong> switch at the top of the Scatter tab. Area mode works as before.</li></ul>
 <h2 id="110"><a class="anchor" href="#110" aria-hidden="true">#</a>1.1.0</h2>
 <h3 id="new"><a class="anchor" href="#new" aria-hidden="true">#</a>New</h3>
 <ul><li><strong>Child scopes:</strong> <code>CreateChild(int)</code>, <code>CreateChild(int, int)</code> and <code>CreateChild(string)</code> create independent streams whose seed is derived from the parent's seed and a key. See <a href="/assets/randomly/seeds-and-scopes/#child-scopes">Seeds and Scopes</a>.</li><li><strong>Saving state:</strong> <code>GetState()</code> / <code>SetState(RandomlyState)</code> capture and restore the exact position in the sequence. <code>RandomlyState</code> is serialized by Unity and <code>JsonUtility</code>.</li><li><strong>Poisson disk sampling:</strong> <code>Spatial.PoissonDisk(area, minDistance)</code> spreads points evenly without clumps.</li><li><strong>New points in shapes:</strong> <code>Spatial.InsideAnnulus</code>, <code>Spatial.InsideRect</code>, <code>Spatial.InsideBounds</code>.</li><li><strong>1D and 3D fractal noise:</strong> <code>Noise.FractalPerlin1D</code>, <code>Noise.FractalPerlin3D</code>.</li><li><strong>Truncated Gaussian distribution:</strong> <code>Math.Gaussian(mean, deviation, min, max)</code>.</li><li><strong><code>[MinMaxRange(min, max)]</code> slider</strong> for <code>MinMaxFloat</code> and <code>MinMaxInt</code> in the Inspector.</li><li>Overloads with <code>RandomlyScope</code> for <code>MinMaxFloat/Int.Random</code>, <code>WeightedList.Choice/Sample</code>, <code>CurveWeightedList.Choice/Sample</code> and all extension methods.</li><li><code>Spatial.Vector2Int(Vector2Int, Vector2Int)</code> and <code>Spatial.Vector3Int(Vector3Int, Vector3Int)</code>.</li><li>XML documentation for the whole public API: tooltips in your IDE.</li><li>The documentation moved to <a href="https://pahutyakv.github.io/assets/randomly/" target="_blank" rel="noopener">pahutyakv.github.io/assets/randomly</a>.</li></ul>
-<h3 id="toolkit"><a class="anchor" href="#toolkit" aria-hidden="true">#</a>Toolkit</h3>
+<h3 id="toolkit-2"><a class="anchor" href="#toolkit-2" aria-hidden="true">#</a>Toolkit</h3>
 <p>The <a href="/assets/randomly/toolkit/">Randomly Toolkit</a> window was redesigned:</p>
 <ul><li>Tabs instead of foldout blocks: Transform, Scatter, Selection, Color, Names.</li><li>Settings are saved in <code>UserSettings/</code> and survive recompilation and Editor restarts.</li><li>Seed bar: with Use Seed the results are repeatable, and each tool has its own stream.</li><li><strong>Scatter</strong> (new): scatters weighted prefabs over a rectangular or circular area with a minimum distance; snapping to ground by layers, aligning to the slope, random rotation and scale, the area and its handle in the Scene view.</li><li><strong>Selection</strong> (new): Shuffle Positions, Select Random, Randomize Active State, Replace With Random Prefab.</li><li>Transform: <code>Multiply</code> scale mode and <code>Random Orientation</code> for rotation; <code>Offset</code> rotation now turns around the object's own axes. New defaults: Position - Offset XZ ±1, Rotation - Y 0…360, Scale - Multiply 0.8…1.2.</li><li>Color: a palette of up to 12 colors, picking a color by clicking, Copy All Hex.</li><li>Names: a list of up to 100 values, Unique mode, Copy All.</li></ul>
 <h3 id="breaking-changes"><a class="anchor" href="#breaking-changes" aria-hidden="true">#</a>Breaking changes</h3>
@@ -129,9 +132,11 @@
   <aside class="docs-toc" aria-label="On this page">
     <span class="docs-toc-title">On this page</span>
     <ul>
+      <li class="lvl-2"><a href="#120">1.2.0</a></li>
+      <li class="lvl-3"><a href="#toolkit">Toolkit</a></li>
       <li class="lvl-2"><a href="#110">1.1.0</a></li>
       <li class="lvl-3"><a href="#new">New</a></li>
-      <li class="lvl-3"><a href="#toolkit">Toolkit</a></li>
+      <li class="lvl-3"><a href="#toolkit-2">Toolkit</a></li>
       <li class="lvl-3"><a href="#breaking-changes">Breaking changes</a></li>
       <li class="lvl-3"><a href="#behavior-changes">Behavior changes</a></li>
       <li class="lvl-3"><a href="#fixed">Fixed</a></li>
