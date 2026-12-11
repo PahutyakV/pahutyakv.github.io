@@ -34,9 +34,19 @@ Add a reference to the `PahutyakV.Delayed` assembly in Assembly Definition Refer
 **`Define.OS.OnWindows` (or `Device.OnDesktop`) does not fire in the Editor.**
 These methods check the player platform. In the Editor use `Define.Environment.OnEditor`.
 
+**`Every` with a short interval fires several times per frame.**
+This is by design: if the interval is shorter than a frame, the action catches up on missed firings to keep the requested rate (for example, `Every(0.01f)` gives 100 calls per second at any FPS). If you need one call per frame, use `Frames.Every()` or `Time.Every(0f, ...)`.
+
+**`AddTime`/`SetRemaining`/`Restart` logs "has no effect: the action has already finished".**
+The action has already completed or been canceled and cannot be changed. Create a new action (for example, a new cooldown).
+
+**An action with my ID was suddenly canceled.**
+Check whether `Debounce` is called with the same ID in this scope: it cancels the pending action with that ID. Give `Debounce`/`Throttle` their own IDs.
+
 ## Limitations
 
 - The API can be called only from Unity's main thread.
 - Delayed works with Domain Reload disabled (Enter Play Mode Settings). At every Play Mode start, actions and scopes from the previous session are discarded automatically, without invoking their `OnCancel` callbacks. Scopes still referenced from the previous session are treated as released: create new ones.
 - `Delayed.Tick` is called only by the service Delayed Runner. Calling it manually doubles the processing.
 - Chains are processed only in `Update`.
+- Catching up on repeats for actions with `ignoreTimeScale: true` is limited by `Time.maximumDeltaTime` (including the scope's `TimeScale`). After a long stop (a breakpoint, a freeze, a minimized app) the action does not call the callback thousands of times in a row but continues at the normal pace. Unity limits scaled time by itself.

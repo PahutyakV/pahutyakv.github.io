@@ -5,6 +5,20 @@ description: What changed in each Delayed version - new features, behavior chang
 
 # Changelog
 
+## 1.3.0 - Timer Control
+
+### New
+
+- **Time left:** `Duration`, `Elapsed`, `Remaining` (seconds for Time, frames for Frames) - for cooldown and timer UI without your own math. See [Cooldowns, buffs and time left](actions.md#cooldowns-buffs-and-time-left).
+- **Controlling a running action:** `Restart()`, `AddTime(amount)`, `SetRemaining(remaining)`. Refresh a buff, extend it, cut or reset a cooldown without canceling the action and creating it again. Calling them from the action's own callback keeps it from completing.
+- **Debounce and Throttle:** `Delayed.Time.Debounce(id, seconds, callback)`, `Delayed.Time.Throttle(id, seconds, callback)` and the `this.Debounce`, `this.Throttle` extensions. See [Debounce and Throttle](actions.md#debounce-and-throttle).
+- **Delayed Event: Random Range.** The delay and interval are picked randomly between Min and Max for each firing (in seconds and frames). API: `RandomRange`, `DelayMax`, `IntervalMax`.
+- The **02 Abilities** sample shows `Remaining`, `Restart`, `AddTime` and `this.Throttle`.
+
+### Behavior changes
+
+- **Drift-free repeats.** `Time.Every` carries the frame's excess time over into the next interval. Previously each repeat was late by part of a frame, and over a minute `Every(1f)` noticeably fell behind real time. If the interval is shorter than a frame, the action now fires several times per frame to keep the requested rate (previously at most once per frame). `Every(0f)` still fires once per frame. For actions with `ignoreTimeScale: true` catching up is limited by `Time.maximumDeltaTime`.
+
 ## 1.2.0
 
 ### New

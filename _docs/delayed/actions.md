@@ -33,8 +33,12 @@ An exception inside a callback or handler (`OnTick`, `OnComplete`, `OnCancel`, t
 | `Interpolate(seconds, onTick, ease, ignoreTimeScale = false)` | The same, but `progress` is passed through the `Ease` easing function. |
 | `Interpolate(seconds, onTick, curve, ignoreTimeScale = false)` | The same, but the value is `curve.Evaluate(progress)` (`AnimationCurve`). |
 | `Wait(seconds, ignoreTimeScale = false, cancellationToken = default)` | `Awaitable` for `await` (see [Async / Await](async.md)). |
+| `Debounce(id, seconds, callback, ignoreTimeScale = false)` | Once, `seconds` after the **last** call with this `id` (see [Debounce and Throttle](#debounce-and-throttle)). |
+| `Throttle(id, seconds, callback, ignoreTimeScale = false)` | Right away, then ignores calls with this `id` for `seconds`. |
 
 `ignoreTimeScale: true` counts time without `Time.timeScale`, so the action keeps running even when the game is paused with `timeScale = 0`. The scope's own `TimeScale` still affects such actions (see [Scope TimeScale](scopes.md#scope-timescale)).
+
+`Every` does not accumulate drift: the time that overshoots the interval boundary in the frame it fires is carried into the next interval. So `Every(1f)` fires 60 times per minute regardless of frame rate. If the interval is shorter than a frame (for example, `Every(0.01f)` at 60 FPS), the action fires several times per frame to keep the requested rate. `Every(0f)` fires exactly once per frame.
 
 ```csharp
 Delayed.Time.Interpolate(3f, progress => value = Mathf.Lerp(0, 100, progress));
@@ -53,6 +57,25 @@ The same functions can be called directly:
 |---|---|
 | `Easing.Evaluate(ease, t)` | The function value for `t` from 0 to 1. |
 | `Easing.Lerp(from, to, t, ease)` | `Mathf.LerpUnclamped(from, to, Evaluate(ease, t))`. |
+
+### Debounce and Throttle
+
+Both methods work with a series of calls grouped by `id`. The ID must not be empty and applies within a scope, like `WithID` (for `this.Debounce`/`this.Throttle`, within the GameObject).
+
+- **`Debounce`** postpones the call until the calls stop. Each new call cancels the previous action (its `OnCancel` fires) and starts waiting again with the new callback. Only the last callback runs, `seconds` after the last call. Good for autosaving after changes, search while typing, recalculating after a burst of events.
+- **`Throttle`** runs the callback right away (synchronously, at the moment of the call) and starts a cooldown. While the cooldown runs, calls with the same `id` are ignored. Good for hit sounds, button spam protection, fire rate.
+
+Both methods return a `DelayedAction` with this `id`: for `Debounce`, the pending action; for `Throttle`, the cooldown (also when the call was ignored). Its `Remaining` is handy to show in UI.
+
+```csharp
+// Save settings 0.5 s after the last change
+void OnSettingChanged() => Delayed.Time.Debounce("SaveSettings", 0.5f, SaveSettings);
+
+// Hit sound at most once every 0.1 s
+void OnHit() => this.Throttle("HitSound", 0.1f, () => audioSource.PlayOneShot(hitClip));
+```
+
+Do not give other actions in the same scope the IDs used by `Debounce` or `Throttle`: `Debounce` will cancel such an action.
 
 ## Frames
 
@@ -213,11 +236,40 @@ Progress values (`progress`, `CurrentProgress`):
 | `IsCanceled` | Canceled (including by timeout or by a destroyed owner). |
 | `IsTimedOut` | Canceled by `WithTimeout`. |
 | `CurrentProgress` | The latest progress (0..1). |
+| `Duration` | The length of the current cycle: seconds for Time, frames for Frames, `0` for other actions. For a repeating action this is one interval. |
+| `Elapsed` | How much of the current cycle has passed (from 0 to `Duration`). |
+| `Remaining` | How much is left until the next firing: `Duration - Elapsed`. |
 | `Scope` | The scope the action belongs to. |
 | `Pause()`, `Resume()` | Pause and resume. Time and frames do not count while paused. |
 | `Cancel()` | Cancels the action and raises `Canceled`. Calling it again does nothing. |
+| `Restart()` | Starts the action over: the current cycle, the repeat counter, the start delay and the timeout are reset. Pause is kept. |
+| `AddTime(amount)` | Adds time to the current cycle (a negative value subtracts). Seconds for Time, frames (rounded) for Frames. |
+| `SetRemaining(remaining)` | Sets how much is left in the current cycle. |
 | `ToAwaitable(cancellationToken = default)` | An `Awaitable` that completes together with the action (see [Async / Await](async.md)). |
 | `WaitForCompletion()` | A coroutine instruction: `yield return action.WaitForCompletion();`. |
+
+### Cooldowns, buffs and time left
+
+`Duration`, `Elapsed` and `Remaining` give you everything for a cooldown UI without your own math, and `Restart`, `AddTime` and `SetRemaining` change an action that is already running, without canceling it and creating a new one with callbacks subscribed again.
+
+```csharp
+DelayedAction cooldown = this.Delay(5f, null);
+
+// UI
+cooldownText.text = cooldown.IsCompleted ? "Ready" : $"{cooldown.Remaining:0.0}s";
+cooldownFill.fillAmount = cooldown.IsCompleted ? 1f : cooldown.Elapsed / cooldown.Duration;
+
+buff.Restart();         // recasting refreshes the buff
+buff.AddTime(3f);       // extend the buff by 3 seconds
+cooldown.AddTime(-1f);  // cut the cooldown by a second
+cooldown.SetRemaining(0f); // reset the cooldown: the action fires on the next tick
+```
+
+- The values are counted in the action's time: including its scope's `TimeScale` and excluding the start delay (`WithStartDelay`).
+- `AddTime` and `SetRemaining` change only the current cycle: the next `Every` repeat has the original interval again. The time left never goes below zero; zero means firing on the next tick.
+- Calling `Restart`, `AddTime` or `SetRemaining` from the action's own callback keeps it from completing: the action keeps running with the new time. This way, for example, an `After` can "extend itself" until a condition is met.
+- On a finished action these methods do nothing and log a warning: create a new action.
+- Condition, Immediate and Event actions have no duration: `Duration` and `Remaining` are `0`, `AddTime`/`SetRemaining` log a warning, and `Restart` resets the repeat counter and the timeout.
 
 ## Control by ID and tag
 

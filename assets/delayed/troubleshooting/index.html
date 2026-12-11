@@ -56,7 +56,7 @@
   <aside class="docs-sidebar" id="docs-sidebar">
     <div class="docs-package">
       <a href="/assets/delayed/" class="docs-package-name">Delayed</a>
-      <span class="docs-version">v1.2.0</span>
+      <span class="docs-version">v1.3.0</span>
     </div>
     <a href="https://assetstore.unity.com/packages/slug/335940" target="_blank" rel="noopener" class="docs-store">Get it on the Asset Store <span class="arrow" aria-hidden="true">↗</span></a>
     <nav class="docs-nav" aria-label="Delayed documentation">
@@ -111,8 +111,11 @@
 <p><strong>Warning &quot;ID '…' is already taken, default used&quot;.</strong> An ID must be unique within a scope. The action kept its automatic ID. Choose another ID or cancel the old action first.</p>
 <p><strong>My code in its own Assembly Definition does not see <code>PahutyakV.Delayed</code>.</strong> Add a reference to the <code>PahutyakV.Delayed</code> assembly in Assembly Definition References.</p>
 <p><strong><code>Define.OS.OnWindows</code> (or <code>Device.OnDesktop</code>) does not fire in the Editor.</strong> These methods check the player platform. In the Editor use <code>Define.Environment.OnEditor</code>.</p>
+<p><strong><code>Every</code> with a short interval fires several times per frame.</strong> This is by design: if the interval is shorter than a frame, the action catches up on missed firings to keep the requested rate (for example, <code>Every(0.01f)</code> gives 100 calls per second at any FPS). If you need one call per frame, use <code>Frames.Every()</code> or <code>Time.Every(0f, ...)</code>.</p>
+<p><strong><code>AddTime</code>/<code>SetRemaining</code>/<code>Restart</code> logs &quot;has no effect: the action has already finished&quot;.</strong> The action has already completed or been canceled and cannot be changed. Create a new action (for example, a new cooldown).</p>
+<p><strong>An action with my ID was suddenly canceled.</strong> Check whether <code>Debounce</code> is called with the same ID in this scope: it cancels the pending action with that ID. Give <code>Debounce</code>/<code>Throttle</code> their own IDs.</p>
 <h2 id="limitations"><a class="anchor" href="#limitations" aria-hidden="true">#</a>Limitations</h2>
-<ul><li>The API can be called only from Unity's main thread.</li><li>Delayed works with Domain Reload disabled (Enter Play Mode Settings). At every Play Mode start, actions and scopes from the previous session are discarded automatically, without invoking their <code>OnCancel</code> callbacks. Scopes still referenced from the previous session are treated as released: create new ones.</li><li><code>Delayed.Tick</code> is called only by the service Delayed Runner. Calling it manually doubles the processing.</li><li>Chains are processed only in <code>Update</code>.</li></ul>
+<ul><li>The API can be called only from Unity's main thread.</li><li>Delayed works with Domain Reload disabled (Enter Play Mode Settings). At every Play Mode start, actions and scopes from the previous session are discarded automatically, without invoking their <code>OnCancel</code> callbacks. Scopes still referenced from the previous session are treated as released: create new ones.</li><li><code>Delayed.Tick</code> is called only by the service Delayed Runner. Calling it manually doubles the processing.</li><li>Chains are processed only in <code>Update</code>.</li><li>Catching up on repeats for actions with <code>ignoreTimeScale: true</code> is limited by <code>Time.maximumDeltaTime</code> (including the scope's <code>TimeScale</code>). After a long stop (a breakpoint, a freeze, a minimized app) the action does not call the callback thousands of times in a row but continues at the normal pace. Unity limits scaled time by itself.</li></ul>
     </article>
 
     <nav class="docs-pager" aria-label="Previous and next page">

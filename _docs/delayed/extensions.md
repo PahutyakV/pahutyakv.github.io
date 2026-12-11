@@ -33,6 +33,8 @@ public class Turret : MonoBehaviour
 | `this.EveryFrame(callback, repeats = -1)` | Every frame. |
 | `this.When(condition, callback)` | Once, when the condition becomes true. |
 | `this.Interpolate(seconds, onTick, ease = Ease.Linear, ignoreTimeScale = false)` | Animates progress 0..1 with easing. |
+| `this.Debounce(id, seconds, callback, ignoreTimeScale = false)` | Once, `seconds` after the last call with this `id` (see [Debounce and Throttle](actions.md#debounce-and-throttle)). The ID applies within the GameObject. |
+| `this.Throttle(id, seconds, callback, ignoreTimeScale = false)` | Right away, then ignores calls with this `id` for `seconds`. |
 | `this.Chain()` | A chain of steps. |
 | `this.Wait(seconds, ignoreTimeScale = false)`, `this.WaitFrames(frames)`, `this.WaitUntil(condition)` | `Awaitable` for `await` (see [Async / Await](async.md)). |
 | `gameObject.GetDelayedScope()` / `component.GetDelayedScope()` | The GameObject's own scope. |
