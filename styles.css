@@ -160,17 +160,13 @@ a:hover > .arrow {
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
-  color: var(--text);
-  text-decoration: none;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  flex-shrink: 0;
 }
 
 .brand img {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
+  display: block;
+  width: auto;
+  height: 20px;
 }
 
 .nav {
@@ -653,9 +649,21 @@ a:focus-visible {
   }
 }
 
+/* The header swaps the full logo for the <V> mark at this width (see <picture> in .brand) */
+@media (max-width: 560px) {
+  .brand img {
+    height: 24px;
+  }
+}
+
 @media (max-width: 420px) {
-  .brand span {
-    display: none;
+  .header-bar,
+  .nav {
+    gap: 10px;
+  }
+
+  .brand img {
+    height: 20px;
   }
 
   .nav .btn-sm {
