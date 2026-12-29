@@ -39,8 +39,13 @@ function fail(message) {
   process.exit(1);
 }
 
+/** Reads text with LF line endings: git on Windows may check sources out with CRLF. */
+function readText(file) {
+  return fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+}
+
 function template(name) {
-  return fs.readFileSync(path.join(TEMPLATES, `${name}.html`), 'utf8');
+  return readText(path.join(TEMPLATES, `${name}.html`));
 }
 
 /** Fills {{key}} placeholders and {{> partial}} includes. Unknown keys are an error, not silent blanks. */
@@ -90,7 +95,7 @@ function buildPackage(slug) {
   // Render every page first so navigation can use the real titles.
   const pages = order.map(page => {
     const file = path.join(dir, `${page}.md`);
-    const { meta, body } = parseFrontMatter(fs.readFileSync(file, 'utf8'));
+    const { meta, body } = parseFrontMatter(readText(file));
     const rendered = renderMarkdown(body, resolveLink);
     const navTitle = meta.title || rendered.title.replace(/<[^>]+>/g, '');
     if (!rendered.title) fail(`${slug}/${page}.md needs a "# Title" heading`);
