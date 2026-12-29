@@ -1,6 +1,6 @@
 {
   "name": "Delayed",
-  "tagline": "Modern Action Scheduler",
+  "tagline": "Timers, Sequences & Coroutine Alternative",
   "version": "1.3.0",
   "accent": "#ffc400",
   "assetStore": "https://assetstore.unity.com/packages/slug/335940",

@@ -131,7 +131,9 @@ function buildPackage(slug) {
       page: p.page,
       name: escapeHtml(config.name),
       version: escapeHtml(config.version),
-      assetStore: config.assetStore || 'https://assetstore.unity.com/publishers/123098',
+      storeLink: config.comingSoon
+        ? '<span class="docs-store">Coming soon to the Asset Store</span>'
+        : `<a href="${config.assetStore || 'https://assetstore.unity.com/publishers/123098'}" target="_blank" rel="noopener" class="docs-store">Get it on the Asset Store <span class="arrow" aria-hidden="true">↗</span></a>`,
       nav: nav.replace(`data-page="${p.page}"`, `data-page="${p.page}" aria-current="page"`),
       breadcrumbPage: isIndex ? '' : `<span>/</span><span>${escapeHtml(p.navTitle)}</span>`,
       title: p.title,

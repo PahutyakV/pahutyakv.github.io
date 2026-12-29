@@ -36,7 +36,8 @@ assets/<slug>/…               сторінки ассета (генеруют�
 
 1. Створити `_docs/<slug>/docs.json` за прикладом `_docs/randomly/docs.json`:
    - `name`, `version`, `groups` — обов'язкові;
-   - `tagline`, `accent` (колір бренду ассета), `assetStore` — необов'язкові.
+   - `tagline`, `accent` (колір бренду ассета), `assetStore` — необов'язкові;
+   - `"comingSoon": true` — ассета ще немає в сторі: замість посилання пишеться «Coming soon to the Asset Store». Після публікації рядок прибрати, а на головній повернути кнопку Buy.
 2. Додати `index.md` і решту сторінок. Кожна сторінка — у `groups`, інакше збірка зупиниться з помилкою.
 3. У `_docs/site.json` у записі пакета поставити `"docs": "<slug>"` замість посилання на GitBook.
 4. На головній (`index.html`) у картці ассета посилання Docs → `assets/<slug>/`.
